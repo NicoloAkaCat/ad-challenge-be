@@ -1,0 +1,4 @@
+allowBuilds:
+  '@nestjs/core': true
+  unrs-resolver: true
+useNodeVersion: 24.2.0
