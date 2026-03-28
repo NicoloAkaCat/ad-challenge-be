@@ -1,3 +1,4 @@
+import { CreateUserDto, GetUserDto } from '@app/commons';
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
@@ -6,9 +7,9 @@ import { firstValueFrom } from 'rxjs';
 export class AuthService {
   constructor(@Inject('AUTH_SERVICE') private authClient: ClientProxy) {}
 
-  signUp(): Promise<string> {
+  signUp(data: CreateUserDto): Promise<GetUserDto> {
     return firstValueFrom(
-      this.authClient.send<string>({ cmd: 'signUp' }, { name: 'pippo' }),
+      this.authClient.send<GetUserDto>({ cmd: 'signUp' }, data),
     );
   }
 

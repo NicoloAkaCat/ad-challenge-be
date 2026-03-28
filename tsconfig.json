@@ -22,12 +22,8 @@
     "strictBindCallApply": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@app/commons": [
-        "libs/commons/src"
-      ],
-      "@app/commons/*": [
-        "libs/commons/src/*"
-      ]
+      "@app/commons": ["libs/commons/src"],
+      "@app/commons/*": ["libs/commons/src/*"]
     }
   }
 }
