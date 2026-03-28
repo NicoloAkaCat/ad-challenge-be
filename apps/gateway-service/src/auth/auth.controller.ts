@@ -6,8 +6,8 @@ export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Post('register')
-  signUp() {
-    return this.authService.signUp();
+  async signUp() {
+    return await this.authService.signUp();
   }
 
   @Post('login')

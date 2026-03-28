@@ -1,9 +1,10 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller } from '@nestjs/common';
+import { MessagePattern } from '@nestjs/microservices';
 
 @Controller()
 export class AuthServiceController {
-  @Get()
-  getHello(): string {
-    return 'Hello';
+  @MessagePattern({ cmd: 'signUp' })
+  signUp(data: { name: string }): string {
+    return `Hello, ${data.name}`;
   }
 }
