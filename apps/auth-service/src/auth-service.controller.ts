@@ -18,4 +18,15 @@ export class AuthServiceController {
   async signIn(data: SignInUserDto) {
     return await this.userService.login(data.email, data.password);
   }
+
+  @MessagePattern(AUTH_MESSAGES.VALIDATE_JWT)
+  async validate(token: string) {
+    return await this.userService.validateToken(token);
+  }
+
+  @MessagePattern(AUTH_MESSAGES.LIST_USERS)
+  async list() {
+    const users = await this.userService.findAll();
+    return users.map((user) => ({ ...user, id: user._id.toString() }));
+  }
 }

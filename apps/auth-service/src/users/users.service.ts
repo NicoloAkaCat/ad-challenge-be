@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { User } from './schemas/user.schema';
 import { Model } from 'mongoose';
-import { CreateUserDto, SignInResponse } from '@app/commons';
+import { CreateUserDto, JwtPayload, SignInResponse } from '@app/commons';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { RpcException } from '@nestjs/microservices';
@@ -27,7 +27,7 @@ export class UsersService {
   async login(email: string, pass: string): Promise<SignInResponse> {
     const user = await this.userModel.findOne({ email });
     if (user && (await bcrypt.compare(pass, user.password))) {
-      const payload = {
+      const payload: JwtPayload = {
         sub: user._id.toString(),
         firstName: user.firstName,
         lastName: user.lastName,
@@ -40,7 +40,11 @@ export class UsersService {
     throw new RpcException('Unauthorized');
   }
 
-  async findAll(): Promise<User[]> {
-    return this.userModel.find().exec();
+  async validateToken(token: string) {
+    return await this.jwtService.verifyAsync<JwtPayload>(token);
+  }
+
+  async findAll() {
+    return await this.userModel.find().lean().exec();
   }
 }

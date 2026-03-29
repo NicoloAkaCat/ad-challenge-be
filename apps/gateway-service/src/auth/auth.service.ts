@@ -25,7 +25,9 @@ export class AuthService {
     );
   }
 
-  listUsers() {
-    return 'Hello ListUsers!';
+  listUsers(): Promise<User[]> {
+    return firstValueFrom(
+      this.authClient.send<User[]>(AUTH_MESSAGES.LIST_USERS, {}),
+    );
   }
 }

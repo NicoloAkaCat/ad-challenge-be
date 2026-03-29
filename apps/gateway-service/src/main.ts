@@ -12,6 +12,7 @@ async function bootstrap() {
   const port = configService.getOrThrow<number>('GATEWAY_SERVICE_PORT');
 
   const swaggerConfig = new DocumentBuilder()
+    .addBearerAuth()
     .setTitle('AD Challenge')
     .setDescription('APIs that satisfy the challenge requests')
     .setVersion('1.0')

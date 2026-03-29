@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import {
   CreateUserDto,
@@ -7,6 +7,8 @@ import {
   UserResponseDto,
 } from '@app/commons';
 import { ZodResponse } from 'nestjs-zod';
+import { AuthGuard } from './auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -25,7 +27,10 @@ export class AuthController {
   }
 
   @Get('users')
-  listUsers(): any {
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard)
+  @ZodResponse({ type: [UserResponseDto] })
+  listUsers(): Promise<UserResponseDto[]> {
     return this.authService.listUsers();
   }
 }
