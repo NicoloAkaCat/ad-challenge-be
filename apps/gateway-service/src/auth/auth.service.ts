@@ -44,4 +44,10 @@ export class AuthService {
       this.authClient.send<User>(AUTH_MESSAGES.UPDATE_USER, { id, data }),
     );
   }
+
+  deleteUser(id: string): Promise<void> {
+    return firstValueFrom(
+      this.authClient.send<void>(AUTH_MESSAGES.DELETE_USER, id),
+    );
+  }
 }

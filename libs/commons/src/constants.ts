@@ -5,4 +5,5 @@ export const AUTH_MESSAGES = {
   LIST_USERS: { cmd: 'list_users' },
   ME: { cmd: 'me' },
   UPDATE_USER: { cmd: 'update_user' },
+  DELETE_USER: { cmd: 'delete_user' },
 };

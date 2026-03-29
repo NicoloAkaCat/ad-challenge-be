@@ -41,4 +41,9 @@ export class AuthServiceController {
     const user = await this.userService.update(id, data);
     return { ...user, id: user?._id.toString() };
   }
+
+  @MessagePattern(AUTH_MESSAGES.DELETE_USER)
+  async deleteUser(id: string) {
+    return await this.userService.delete(id);
+  }
 }

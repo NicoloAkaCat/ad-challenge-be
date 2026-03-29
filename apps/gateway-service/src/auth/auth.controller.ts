@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Post,
@@ -38,14 +39,6 @@ export class AuthController {
     return this.authService.login(signInUserDto);
   }
 
-  @Get('users')
-  @ApiBearerAuth()
-  @UseGuards(AuthGuard)
-  @ZodResponse({ type: UserListResponseDto })
-  listUsers(): Promise<UserListResponseDto> {
-    return this.authService.listUsers();
-  }
-
   @Post('me')
   @ApiBearerAuth()
   @UseGuards(AuthGuard)
@@ -54,7 +47,15 @@ export class AuthController {
     return this.authService.me(request.user);
   }
 
-  @Put(':id')
+  @Get('users')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard)
+  @ZodResponse({ type: UserListResponseDto })
+  listUsers(): Promise<UserListResponseDto> {
+    return this.authService.listUsers();
+  }
+
+  @Put('/users/:id')
   @ApiBearerAuth()
   @UseGuards(AuthGuard)
   @ZodResponse({ type: UserResponseDto })
@@ -63,5 +64,13 @@ export class AuthController {
     @Body() updateUserDto: UpdateUserDto,
   ): Promise<UserResponseDto> {
     return this.authService.updateUser(id, updateUserDto);
+  }
+
+  @Delete('/users/:id')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard)
+  async delete(@Param('id') id: string): Promise<void> {
+    await this.authService.deleteUser(id);
+    return;
   }
 }

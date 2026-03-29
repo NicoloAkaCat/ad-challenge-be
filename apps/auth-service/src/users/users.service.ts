@@ -65,4 +65,8 @@ export class UsersService {
       .lean()
       .exec();
   }
+
+  async delete(id: string) {
+    return await this.userModel.findByIdAndDelete(id).lean().exec();
+  }
 }
