@@ -37,6 +37,7 @@ export class AuthController {
   }
 
   @Post('me')
+  @ApiBearerAuth()
   @UseGuards(AuthGuard)
   @ZodResponse({ type: UserResponseDto })
   me(@Req() request: Request & { user: JwtPayload }): Promise<UserResponseDto> {
