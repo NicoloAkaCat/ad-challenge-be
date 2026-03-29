@@ -39,7 +39,7 @@ export class AuthController {
     return this.authService.login(signInUserDto);
   }
 
-  @Post('me')
+  @Get('me')
   @ApiBearerAuth()
   @UseGuards(AuthGuard)
   @ZodResponse({ type: UserResponseDto })
