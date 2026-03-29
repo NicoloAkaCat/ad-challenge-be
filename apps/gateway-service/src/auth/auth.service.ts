@@ -1,4 +1,10 @@
-import { CreateUserDto, User } from '@app/commons';
+import {
+  CreateUserDto,
+  SignInResponse,
+  SignInUserDto,
+  User,
+} from '@app/commons';
+import { AUTH_MESSAGES } from '@app/commons';
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
@@ -8,11 +14,15 @@ export class AuthService {
   constructor(@Inject('AUTH_SERVICE') private authClient: ClientProxy) {}
 
   signUp(data: CreateUserDto): Promise<User> {
-    return firstValueFrom(this.authClient.send<User>({ cmd: 'signUp' }, data));
+    return firstValueFrom(
+      this.authClient.send<User>(AUTH_MESSAGES.SIGN_UP, data),
+    );
   }
 
-  login() {
-    return 'Hello Login!';
+  login(data: SignInUserDto): Promise<SignInResponse> {
+    return firstValueFrom(
+      this.authClient.send<SignInResponse>(AUTH_MESSAGES.SIGN_IN, data),
+    );
   }
 
   listUsers() {

@@ -1,6 +1,11 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { CreateUserDto, UserResponseDto } from '@app/commons';
+import {
+  CreateUserDto,
+  SignInResponseDto,
+  SignInUserDto,
+  UserResponseDto,
+} from '@app/commons';
 import { ZodResponse } from 'nestjs-zod';
 
 @Controller('auth')
@@ -9,13 +14,14 @@ export class AuthController {
 
   @Post('register')
   @ZodResponse({ type: UserResponseDto })
-  async signUp(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
-    return await this.authService.signUp(createUserDto);
+  signUp(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
+    return this.authService.signUp(createUserDto);
   }
 
   @Post('login')
-  signIn() {
-    return this.authService.login();
+  @ZodResponse({ type: SignInResponseDto })
+  signIn(@Body() signInUserDto: SignInUserDto): Promise<SignInResponseDto> {
+    return this.authService.login(signInUserDto);
   }
 
   @Get('users')

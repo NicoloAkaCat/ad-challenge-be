@@ -27,3 +27,15 @@ export const UserResponseSchema = UserSchema.omit({ password: true }).meta({
   id: 'UserResponse',
 });
 export type UserResponse = z.infer<typeof UserResponseSchema>;
+
+export const SingInUserSchema = UserSchema.pick({
+  email: true,
+  password: true,
+}).meta({ id: 'SignInUser' });
+export type SignInUser = z.infer<typeof SingInUserSchema>;
+
+export const SingInResponseSchema = z
+  .object({ access_token: z.string() })
+  .required()
+  .meta({ id: 'SingInResponse' });
+export type SignInResponse = z.infer<typeof SingInResponseSchema>;

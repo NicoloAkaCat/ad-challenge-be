@@ -1,15 +1,21 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern } from '@nestjs/microservices';
 import { UsersService } from './users/users.service';
-import { type CreateUserDto } from '@app/commons';
+import { SignInUserDto, type CreateUserDto } from '@app/commons';
+import { AUTH_MESSAGES } from '@app/commons';
 
 @Controller()
 export class AuthServiceController {
   constructor(private userService: UsersService) {}
 
-  @MessagePattern({ cmd: 'signUp' })
+  @MessagePattern(AUTH_MESSAGES.SIGN_UP)
   async signUp(data: CreateUserDto) {
     const user = await this.userService.create(data);
     return { ...user, id: user._id.toString() };
+  }
+
+  @MessagePattern(AUTH_MESSAGES.SIGN_IN)
+  async signIn(data: SignInUserDto) {
+    return await this.userService.login(data.email, data.password);
   }
 }
