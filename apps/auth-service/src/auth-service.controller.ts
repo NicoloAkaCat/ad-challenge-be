@@ -29,4 +29,10 @@ export class AuthServiceController {
     const users = await this.userService.findAll();
     return users.map((user) => ({ ...user, id: user._id.toString() }));
   }
+
+  @MessagePattern(AUTH_MESSAGES.ME)
+  async me(email: string) {
+    const user = await this.userService.findByEmail(email);
+    return { ...user, id: user?._id.toString() };
+  }
 }

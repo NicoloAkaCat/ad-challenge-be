@@ -1,5 +1,6 @@
 import {
   CreateUserDto,
+  JwtPayload,
   SignInResponse,
   SignInUserDto,
   User,
@@ -28,6 +29,12 @@ export class AuthService {
   listUsers(): Promise<User[]> {
     return firstValueFrom(
       this.authClient.send<User[]>(AUTH_MESSAGES.LIST_USERS, {}),
+    );
+  }
+
+  me(payload: JwtPayload): Promise<User> {
+    return firstValueFrom(
+      this.authClient.send<User>(AUTH_MESSAGES.ME, payload.email),
     );
   }
 }

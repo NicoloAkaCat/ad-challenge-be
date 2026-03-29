@@ -47,4 +47,8 @@ export class UsersService {
   async findAll() {
     return await this.userModel.find().lean().exec();
   }
+
+  async findByEmail(email: string) {
+    return await this.userModel.findOne({ email }).lean().exec();
+  }
 }
