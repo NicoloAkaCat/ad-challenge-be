@@ -37,7 +37,7 @@ export class UsersService {
         access_token: await this.jwtService.signAsync(payload),
       };
     }
-    throw new RpcException('Unauthorized');
+    throw new RpcException({ status: 401, message: 'Unauthorized' });
   }
 
   async validateToken(token: string) {
