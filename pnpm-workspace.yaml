@@ -1,5 +1,6 @@
 allowBuilds:
   '@nestjs/core': true
   '@scarf/scarf': true
+  bcrypt: true
   unrs-resolver: true
 useNodeVersion: 24.2.0
