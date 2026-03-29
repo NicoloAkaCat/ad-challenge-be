@@ -18,9 +18,11 @@ export const CreateUserSchema = UserSchema.omit({ id: true }).meta({
 });
 export type CreateUser = z.infer<typeof CreateUserSchema>;
 
-export const UpdateUserSchema = CreateUserSchema.partial().meta({
-  id: 'UpdateUser',
-});
+export const UpdateUserSchema = CreateUserSchema.omit({ password: true })
+  .partial()
+  .meta({
+    id: 'UpdateUser',
+  });
 export type UpdateUser = z.infer<typeof UpdateUserSchema>;
 
 export const UserResponseSchema = UserSchema.omit({ password: true }).meta({

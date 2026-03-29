@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern } from '@nestjs/microservices';
 import { UsersService } from './users/users.service';
-import { SignInUserDto, type CreateUserDto } from '@app/commons';
+import { SignInUserDto, UpdateUserDto, type CreateUserDto } from '@app/commons';
 import { AUTH_MESSAGES } from '@app/commons';
 
 @Controller()
@@ -33,6 +33,12 @@ export class AuthServiceController {
   @MessagePattern(AUTH_MESSAGES.ME)
   async me(email: string) {
     const user = await this.userService.findByEmail(email);
+    return { ...user, id: user?._id.toString() };
+  }
+
+  @MessagePattern(AUTH_MESSAGES.UPDATE_USER)
+  async updateUser({ id, data }: { id: string; data: UpdateUserDto }) {
+    const user = await this.userService.update(id, data);
     return { ...user, id: user?._id.toString() };
   }
 }

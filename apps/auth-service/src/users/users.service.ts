@@ -2,7 +2,12 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { User } from './schemas/user.schema';
 import { Model } from 'mongoose';
-import { CreateUserDto, JwtPayload, SignInResponse } from '@app/commons';
+import {
+  CreateUserDto,
+  JwtPayload,
+  SignInResponse,
+  UpdateUserDto,
+} from '@app/commons';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { RpcException } from '@nestjs/microservices';
@@ -50,5 +55,14 @@ export class UsersService {
 
   async findByEmail(email: string) {
     return await this.userModel.findOne({ email }).lean().exec();
+  }
+
+  async update(id: string, data: UpdateUserDto) {
+    return await this.userModel
+      .findByIdAndUpdate(id, data, {
+        returnDocument: 'after',
+      })
+      .lean()
+      .exec();
   }
 }

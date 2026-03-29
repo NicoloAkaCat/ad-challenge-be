@@ -1,10 +1,20 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Put,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthService } from './auth.service';
 import {
   CreateUserDto,
   JwtPayload,
   SignInResponseDto,
   SignInUserDto,
+  UpdateUserDto,
   UserListResponseDto,
   UserResponseDto,
 } from '@app/commons';
@@ -42,5 +52,16 @@ export class AuthController {
   @ZodResponse({ type: UserResponseDto })
   me(@Req() request: Request & { user: JwtPayload }): Promise<UserResponseDto> {
     return this.authService.me(request.user);
+  }
+
+  @Put(':id')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard)
+  @ZodResponse({ type: UserResponseDto })
+  updateUser(
+    @Param('id') id: string,
+    @Body() updateUserDto: UpdateUserDto,
+  ): Promise<UserResponseDto> {
+    return this.authService.updateUser(id, updateUserDto);
   }
 }

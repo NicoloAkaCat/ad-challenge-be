@@ -4,4 +4,5 @@ export const AUTH_MESSAGES = {
   VALIDATE_JWT: { cmd: 'validate_jwt' },
   LIST_USERS: { cmd: 'list_users' },
   ME: { cmd: 'me' },
+  UPDATE_USER: { cmd: 'update_user' },
 };

@@ -3,6 +3,7 @@ import {
   JwtPayload,
   SignInResponse,
   SignInUserDto,
+  UpdateUserDto,
   User,
 } from '@app/commons';
 import { AUTH_MESSAGES } from '@app/commons';
@@ -35,6 +36,12 @@ export class AuthService {
   me(payload: JwtPayload): Promise<User> {
     return firstValueFrom(
       this.authClient.send<User>(AUTH_MESSAGES.ME, payload.email),
+    );
+  }
+
+  updateUser(id: string, data: UpdateUserDto): Promise<User> {
+    return firstValueFrom(
+      this.authClient.send<User>(AUTH_MESSAGES.UPDATE_USER, { id, data }),
     );
   }
 }
