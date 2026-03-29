@@ -1,3 +1,4 @@
-export * from './pipes/zod-validation.pipe';
+export * from './zod/user.schema';
 export * from './dto/create-user.dto';
-export * from './dto/get-user.dto';
+export * from './dto/update-user.dto';
+export * from './dto/user-response.dto';

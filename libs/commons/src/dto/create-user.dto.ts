@@ -1,13 +1,4 @@
-import * as z from 'zod';
+import { createZodDto } from 'nestjs-zod';
+import { CreateUserSchema } from '../zod/user.schema';
 
-export const createUserSchema = z
-  .object({
-    firstName: z.string(),
-    lastName: z.string(),
-    email: z.email(),
-    password: z.string().min(8),
-    presentation: z.string(),
-  })
-  .required();
-
-export type CreateUserDto = z.infer<typeof createUserSchema>;
+export class CreateUserDto extends createZodDto(CreateUserSchema) {}

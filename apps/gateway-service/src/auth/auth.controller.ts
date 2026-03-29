@@ -1,19 +1,15 @@
-import { Body, Controller, Get, Post, UsePipes } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import {
-  type CreateUserDto,
-  createUserSchema,
-  type GetUserDto,
-  ZodValidationPipe,
-} from '@app/commons';
+import { CreateUserDto, UserResponseDto } from '@app/commons';
+import { ZodResponse } from 'nestjs-zod';
 
 @Controller('auth')
 export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Post('register')
-  @UsePipes(new ZodValidationPipe(createUserSchema))
-  async signUp(@Body() createUserDto: CreateUserDto): Promise<GetUserDto> {
+  @ZodResponse({ type: UserResponseDto })
+  async signUp(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
     return await this.authService.signUp(createUserDto);
   }
 
@@ -23,7 +19,7 @@ export class AuthController {
   }
 
   @Get('users')
-  listUsers() {
+  listUsers(): any {
     return this.authService.listUsers();
   }
 }
