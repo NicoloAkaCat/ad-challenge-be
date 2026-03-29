@@ -4,6 +4,7 @@ import {
   CreateUserDto,
   SignInResponseDto,
   SignInUserDto,
+  UserListResponseDto,
   UserResponseDto,
 } from '@app/commons';
 import { ZodResponse } from 'nestjs-zod';
@@ -29,8 +30,8 @@ export class AuthController {
   @Get('users')
   @ApiBearerAuth()
   @UseGuards(AuthGuard)
-  @ZodResponse({ type: [UserResponseDto] })
-  listUsers(): Promise<UserResponseDto[]> {
+  @ZodResponse({ type: UserListResponseDto })
+  listUsers(): Promise<UserListResponseDto> {
     return this.authService.listUsers();
   }
 }

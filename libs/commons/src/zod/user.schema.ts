@@ -28,6 +28,11 @@ export const UserResponseSchema = UserSchema.omit({ password: true }).meta({
 });
 export type UserResponse = z.infer<typeof UserResponseSchema>;
 
+export const UserListResponseSchema = z.array(UserResponseSchema).meta({
+  id: 'UserListResponse',
+});
+export type UserListResponse = z.infer<typeof UserListResponseSchema>;
+
 export const SingInUserSchema = UserSchema.pick({
   email: true,
   password: true,
