@@ -2,7 +2,7 @@ import * as z from 'zod';
 
 export const UserSchema = z
   .object({
-    id: z.uuid(),
+    id: z.string(),
     firstName: z.string().min(1, 'First Name must have at least one character'),
     lastName: z.string().min(1, 'Last Name must have at least one character'),
     email: z.email(),

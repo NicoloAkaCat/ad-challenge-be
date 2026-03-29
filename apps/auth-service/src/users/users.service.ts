@@ -10,7 +10,7 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto) {
     const createdUser = new this.userModel(createUserDto);
-    return createdUser.save();
+    return (await createdUser.save()).toObject();
   }
 
   async findAll(): Promise<User[]> {
